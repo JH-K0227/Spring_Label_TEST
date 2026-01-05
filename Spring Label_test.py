@@ -269,11 +269,29 @@ def draw_label(
     d.line([x0 + date_col_w, insp_y0, x0 + date_col_w, insp_y1], fill="black", width=2)
     d.line([x0, insp_y0 + insp_row_h, x1, insp_y0 + insp_row_h], fill="black", width=2)
 
-    d.text((x0 + date_col_w // 2, insp_y0 + insp_row_h // 2), "Date", font=f_mid, fill="black", anchor="mm")
-    d.text((x0 + date_col_w + 18, insp_y0 + insp_row_h // 2),
-           "절단내경        ~        [      ]", font=f_mid, fill="black", anchor="lm")
-    d.text((x0 + date_col_w + 18, insp_y0 + insp_row_h + insp_row_h // 2),
-           "중간내경        ~        [      ]", font=f_mid, fill="black", anchor="lm")
+    d.text((x0 + date_col_w // 2, insp_y0 + insp_row_h // 2),
+           "Date", font=f_mid, fill="black", anchor="mm")
+
+    # ✅ 방법 A 패치
+    base_x = x0 + date_col_w + 18
+    tilde_gap = 270
+    box_gap = 250
+
+    def draw_insp_line(y_center: int, label: str):
+        d.text((base_x, y_center), label, font=f_mid, fill="black", anchor="lm")
+        label_w = d.textlength(label, font=f_mid)
+
+        tilde_x = base_x + label_w + tilde_gap
+        d.text((tilde_x, y_center), "~", font=f_mid, fill="black", anchor="lm")
+
+        box_x = tilde_x + box_gap
+        d.text((box_x, y_center), "[                    ]", font=f_mid, fill="black", anchor="lm")
+
+    y_cut = insp_y0 + insp_row_h // 2
+    y_mid = insp_y0 + insp_row_h + insp_row_h // 2
+
+    draw_insp_line(y_cut, "절단내경")
+    draw_insp_line(y_mid, "중간내경")
 
     return img
 
